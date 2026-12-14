@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Prints the version of the newest GitHub release of throng.
+set -euo pipefail
+url="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/Mattbusel/throng/releases/latest)"
+echo "${url##*/v}"

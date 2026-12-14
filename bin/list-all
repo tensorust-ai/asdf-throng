@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Lists every throng release tag (without the leading v), oldest first.
+set -euo pipefail
+git ls-remote --tags --refs https://github.com/Mattbusel/throng.git 'v*' |
+	sed 's|.*refs/tags/v||' |
+	grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' |
+	sort -t. -k1,1n -k2,2n -k3,3n |
+	xargs echo

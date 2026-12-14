@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Copies the downloaded throng binary into the install path.
+set -euo pipefail
+# shellcheck source=../lib/utils.bash
+source "$(dirname "$0")/../lib/utils.bash"
+
+src="$(find "$ASDF_DOWNLOAD_PATH" -type f -name throng | head -n 1)"
+[ -n "$src" ] || fail "no throng binary in $ASDF_DOWNLOAD_PATH"
+mkdir -p "${ASDF_INSTALL_PATH}/bin"
+install -m 0755 "$src" "${ASDF_INSTALL_PATH}/bin/throng"
+"${ASDF_INSTALL_PATH}/bin/throng" --version >/dev/null || fail "throng --version failed"

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Downloads the release archive for this OS and CPU and checks its SHA-256.
+set -euo pipefail
+# shellcheck source=../lib/utils.bash
+source "$(dirname "$0")/../lib/utils.bash"
+
+[ "${ASDF_INSTALL_TYPE:-version}" = "version" ] || fail "asdf-throng installs release versions only"
+asset="$(asset_name)"
+url="https://github.com/Mattbusel/throng/releases/download/v${ASDF_INSTALL_VERSION}/${asset}"
+mkdir -p "$ASDF_DOWNLOAD_PATH"
+curl -fsSL -o "${ASDF_DOWNLOAD_PATH}/${asset}" "$url" || fail "could not download $url"
+expected="$(curl -fsSL "${url}.sha256" | awk '{print $1}')"
+actual="$(sha256_of "${ASDF_DOWNLOAD_PATH}/${asset}")"
+[ -n "$expected" ] && [ "$expected" = "$actual" ] || fail "checksum mismatch for ${asset}"
+tar -xzf "${ASDF_DOWNLOAD_PATH}/${asset}" -C "$ASDF_DOWNLOAD_PATH"
+rm -f "${ASDF_DOWNLOAD_PATH}/${asset}"
