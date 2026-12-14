@@ -34,12 +34,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tool: ["github:Mattbusel/throng", "asdf:tensorust-ai/asdf-throng"]
+        tool: ["github:Mattbusel/throng[matching=musl]", "asdf:tensorust-ai/asdf-throng"]
     steps:
       - uses: jdx/mise-action@v2
         with:
           install: false
       - name: mise use ${{ matrix.tool }}
         run: |
-          mise use -g "${{ matrix.tool }}@latest"
+          mise use -g "${{ matrix.tool }}@0.5.0"
           mise exec -- throng --version

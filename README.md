@@ -9,6 +9,6 @@ asdf set throng latest
 throng check        # verified build + tests of the current repo
 ```
 
-Installs the release binary for Linux (x86_64, aarch64, static musl) and macOS (Apple silicon), checked against the release SHA-256. Also works with mise: `mise use asdf:tensorust-ai/asdf-throng@latest`, or directly `mise use github:Mattbusel/throng`.
+Installs the release binary for Linux (x86_64, aarch64, static musl) and macOS (Apple silicon), checked against the release SHA-256. Also works with mise: `mise use asdf:tensorust-ai/asdf-throng@latest`, or directly `mise use "github:Mattbusel/throng[matching=musl]@0.5.0"`.
 
 License: MIT
