@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tool: ["aqua:Mattbusel/throng", "asdf:tensorust-ai/asdf-throng"]
+        tool: ["github:Mattbusel/throng", "asdf:tensorust-ai/asdf-throng"]
     steps:
       - uses: jdx/mise-action@v2
         with:
